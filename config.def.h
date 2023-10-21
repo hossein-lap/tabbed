@@ -55,7 +55,16 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,     XK_q,      killclient,  { 0 } },
 
 	{ Mod4Mask,             XK_u,      focusurgent, { 0 } },
-	{ Mod4Mask|ShiftMask,     XK_u,      toggle,      { .v = (void*) &urgentswitch } },
+	{ Mod4Mask|ShiftMask,   XK_u,      toggle,      { .v = (void*) &urgentswitch } },
 
 	{ 0,                    XK_F11,    fullscreen,  { 0 } },
+
+	{ MODKEY,               XK_Shift_L,   showbar,    { .i = 1 } },
+	{ ShiftMask,            XK_Control_L, showbar,    { .i = 1 } },
+};
+
+static Key keyreleases[] = {
+	/* modifier             key           function     argument */
+	{ MODKEY|ShiftMask,     XK_Shift_L,   showbar,     { .i = 0 } },
+	{ MODKEY|ShiftMask,     XK_Control_L, showbar,     { .i = 0 } },
 };

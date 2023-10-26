@@ -2,7 +2,7 @@
 
 /* appearance */
 static const char* font         = "Liberation Mono:size=12";
-#include "colors/default.h"
+#include "colors/dwm.h"
 static const char before[]      = "<";
 static const char after[]       = ">";
 static const char titletrim[]   = "...";
@@ -36,12 +36,12 @@ static const Key keys[] = {
 
 	{ MODKEY|ShiftMask,     XK_j,      rotate,      { .i = +1 } },
 	{ MODKEY|ShiftMask,     XK_k,      rotate,      { .i = -1 } },
-	{ MODKEY|ShiftMask,     XK_l,      movetab,     { .i = -1 } },
-	{ MODKEY|ShiftMask,     XK_h,      movetab,     { .i = +1 } },
+	{ MODKEY|ShiftMask,     XK_h,      movetab,     { .i = -1 } },
+	{ MODKEY|ShiftMask,     XK_l,      movetab,     { .i = +1 } },
 	{ Mod4Mask,             XK_j,      rotate,      { .i = +1 } },
 	{ Mod4Mask,             XK_k,      rotate,      { .i = -1 } },
-	{ Mod4Mask,             XK_l,      movetab,     { .i = -1 } },
-	{ Mod4Mask,             XK_h,      movetab,     { .i = +1 } },
+	{ Mod4Mask,             XK_h,      movetab,     { .i = -1 } },
+	{ Mod4Mask,             XK_l,      movetab,     { .i = +1 } },
 	{ MODKEY,               XK_Tab,    rotate,      { .i = 0 } },
 
 	{ MODKEY,               XK_grave,  spawn,       SETPROP("_TABBED_SELECT_TAB") },

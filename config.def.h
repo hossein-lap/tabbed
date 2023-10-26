@@ -38,6 +38,10 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,     XK_k,      rotate,      { .i = -1 } },
 	{ MODKEY|ShiftMask,     XK_l,      movetab,     { .i = -1 } },
 	{ MODKEY|ShiftMask,     XK_h,      movetab,     { .i = +1 } },
+	{ Mod4Mask,             XK_j,      rotate,      { .i = +1 } },
+	{ Mod4Mask,             XK_k,      rotate,      { .i = -1 } },
+	{ Mod4Mask,             XK_l,      movetab,     { .i = -1 } },
+	{ Mod4Mask,             XK_h,      movetab,     { .i = +1 } },
 	{ MODKEY,               XK_Tab,    rotate,      { .i = 0 } },
 
 	{ MODKEY,               XK_grave,  spawn,       SETPROP("_TABBED_SELECT_TAB") },
@@ -61,6 +65,8 @@ static const Key keys[] = {
 
 	{ MODKEY,               XK_Shift_L,   showbar,    { .i = 1 } },
 	{ ShiftMask,            XK_Control_L, showbar,    { .i = 1 } },
+	{ Mod4Mask,             XK_Tab,       showbar,    { .i = 1 } },
+	{ Mod4Mask|ShiftMask,   XK_Tab,       showbar,    { .i = 0 } },
 };
 
 static Key keyreleases[] = {

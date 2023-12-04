@@ -1372,8 +1372,8 @@ xrdb_load(void)
 
 	if (xrm != NULL) {
 		xrdb = XrmGetStringDatabase(xrm);
-		XRESOURCE_LOAD_STRING("tabbed.color0", normbgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.color12", normfgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.background", normbgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.foreground", normfgcolor);
 		XRESOURCE_LOAD_STRING("tabbed.color12", selbgcolor);
 		XRESOURCE_LOAD_STRING("tabbed.color0", selfgcolor);
 		XRESOURCE_LOAD_STRING("tabbed.color0", urgbgcolor);

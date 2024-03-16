@@ -44,7 +44,7 @@ static const Key keys[] = {
 	{ Mod4Mask,              XK_l,      movetab,     { .i = +1 } },
 	{ MODKEY,                XK_Tab,    rotate,      { .i = 0 } },
 
-	{ MODKEY,                XK_grave,  spawn,       SETPROP("_TABBED_SELECT_TAB") },
+	{ ControlMask,           XK_grave,  spawn,       SETPROP("_TABBED_SELECT_TAB") },
 	{ MODKEY,                XK_1,      move,        { .i = 0 } },
 	{ MODKEY,                XK_2,      move,        { .i = 1 } },
 	{ MODKEY,                XK_3,      move,        { .i = 2 } },

@@ -2,7 +2,7 @@
 
 /* appearance */
 static const char* font         = "Liberation Mono:size=12";
-#include "colors/dwm.h"
+#include "colors/void.h"
 static const char before[]      = "<";
 static const char after[]       = ">";
 static const char titletrim[]   = "...";

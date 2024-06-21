@@ -1327,11 +1327,11 @@ xrdb_load(void)
 	if (xrm != NULL) {
 		xrdb = XrmGetStringDatabase(xrm);
 		XRESOURCE_LOAD_STRING("tabbed.background", normbgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.foreground", normfgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.color12", selbgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.color0", selfgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.color0", urgbgcolor);
-		XRESOURCE_LOAD_STRING("tabbed.color1", urgfgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.color7", normfgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.color0", selbgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.foreground", selfgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.color1", urgbgcolor);
+		XRESOURCE_LOAD_STRING("tabbed.color0", urgfgcolor);
 		XRESOURCE_LOAD_STRING("tabbed.font", font);
 	}
 	XFlush(dpy);

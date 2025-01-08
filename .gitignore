@@ -46,3 +46,4 @@ config.h
 *.hex
 tabbed
 xembed
+.session.vim

@@ -1,7 +1,7 @@
 /* See LICENSE file for copyright and license details. */
 
 /* appearance */
-static const char* font         = "Liberation Mono:size=12";
+static const char* font         = "Monospace:size=12";
 #include "colors/solarized-dark.h"
 static const char before[]      = "<";
 static const char after[]       = ">";

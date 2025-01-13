@@ -2,7 +2,7 @@
 
 /* appearance */
 static const char* font         = "Monospace:size=12";
-#include "colors/solarized-dark.h"
+#include "colors/void.h"
 static const char before[]      = "<";
 static const char after[]       = ">";
 static const char titletrim[]   = "...";

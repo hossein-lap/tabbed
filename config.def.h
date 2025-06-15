@@ -28,20 +28,20 @@ static Bool npisrelative  = True;
         } \
 }
 
-#define MODKEY Mod4Mask
+#define MODKEY ControlMask|ShiftMask
 static const Key keys[] = {
 	/* modifier              key        function     argument */
 	{ ControlMask,           XK_Return, focusonce,   { 0 } },
-	{ ControlMask|ShiftMask, XK_Return, spawn,       { 0 } },
+	{ MODKEY,                XK_Return, spawn,       { 0 } },
 
 	{ MODKEY|ShiftMask,      XK_j,      rotate,      { .i = +1 } },
 	{ MODKEY|ShiftMask,      XK_k,      rotate,      { .i = -1 } },
 	{ MODKEY|ShiftMask,      XK_h,      movetab,     { .i = -1 } },
 	{ MODKEY|ShiftMask,      XK_l,      movetab,     { .i = +1 } },
-	{ Mod4Mask,              XK_j,      rotate,      { .i = +1 } },
-	{ Mod4Mask,              XK_k,      rotate,      { .i = -1 } },
-	{ Mod4Mask,              XK_h,      movetab,     { .i = -1 } },
-	{ Mod4Mask,              XK_l,      movetab,     { .i = +1 } },
+	{ MODKEY,                XK_j,      rotate,      { .i = +1 } },
+	{ MODKEY,                XK_k,      rotate,      { .i = -1 } },
+	{ MODKEY,                XK_h,      movetab,     { .i = -1 } },
+	{ MODKEY,                XK_l,      movetab,     { .i = +1 } },
 	{ MODKEY,                XK_Tab,    rotate,      { .i = 0 } },
 
 	{ ControlMask,           XK_grave,  spawn,       SETPROP("_TABBED_SELECT_TAB") },
@@ -56,7 +56,7 @@ static const Key keys[] = {
 	{ MODKEY,                XK_9,      move,        { .i = 8 } },
 	{ MODKEY,                XK_0,      move,        { .i = 9 } },
 
-	{ ControlMask|ShiftMask, XK_q,      killclient,  { 0 } },
+	{ MODKEY,                XK_q,      killclient,  { 0 } },
 
 	{ Mod4Mask,              XK_u,      focusurgent, { 0 } },
 	{ Mod4Mask|ShiftMask,    XK_u,      toggle,      { .v = (void*) &urgentswitch } },

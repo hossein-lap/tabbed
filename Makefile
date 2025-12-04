@@ -10,7 +10,7 @@ DOCPREFIX = ${PREFIX}/share/doc/${NAME}
 
 # use system flags.
 TABBED_CFLAGS = -I/usr/X11R6/include -I/usr/include/freetype2 ${CFLAGS}
-TABBED_LDFLAGS = -L/usr/X11R6/lib -lX11 -lfontconfig -lXft ${LDFLAGS}
+TABBED_LDFLAGS = -L/usr/X11R6/lib -lX11 -lfontconfig -lXft ${LDFLAGS} -lXrender
 TABBED_CPPFLAGS = -DVERSION=\"${VERSION}\" -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=700L
 
 # OpenBSD (uncomment)
@@ -20,8 +20,8 @@ SRC = tabbed.c xembed.c
 OBJ = ${SRC:.c=.o}
 BIN = ${OBJ:.o=}
 MAN1 = ${BIN:=.1}
-HDR = arg.h config.def.h
-DOC = LICENSE README
+HDR = arg.h config.def.h icon.h
+DOC = LICENSE README.md
 
 all: ${BIN}
 
@@ -37,7 +37,7 @@ config.h:
 	${CC} -o $@ $< ${TABBED_LDFLAGS}
 
 clean:
-	rm -f ${BIN} ${OBJ} "${NAME}-${VERSION}.tar.gz"
+	rm -f ${BIN} ${OBJ} "${NAME}-${VERSION}.tar.gz" *.rej *.orig config.h
 
 dist: clean
 	mkdir -p "${NAME}-${VERSION}"
@@ -52,7 +52,7 @@ install: all
 	for f in ${BIN}; do chmod 755 "${DESTDIR}${PREFIX}/bin/$$f"; done
 	# installing doc files.
 	mkdir -p "${DESTDIR}${DOCPREFIX}"
-	cp -f README "${DESTDIR}${DOCPREFIX}"
+	cp -f README.md "${DESTDIR}${DOCPREFIX}"
 	# installing manual pages for general commands: section 1.
 	mkdir -p "${DESTDIR}${MANPREFIX}/man1"
 	for m in ${MAN1}; do sed "s/VERSION/${VERSION}/g" < $$m > "${DESTDIR}${MANPREFIX}/man1/$$m"; done
@@ -61,7 +61,7 @@ uninstall:
 	# removing executable files.
 	for f in ${BIN}; do rm -f "${DESTDIR}${PREFIX}/bin/$$f"; done
 	# removing doc files.
-	rm -f "${DESTDIR}${DOCPREFIX}/README"
+	rm -f "${DESTDIR}${DOCPREFIX}/README.md"
 	# removing manual pages.
 	for m in ${MAN1}; do rm -f "${DESTDIR}${MANPREFIX}/man1/$$m"; done
 	-rmdir "${DESTDIR}${DOCPREFIX}"
